@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>احسب تكلفة التشطيب | محارة</title><meta name="description" content="احسب تكلفة التشطيب | محارة">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="header"></header>
+<main class="wrap page"><h1>احسب تكلفة شقتك</h1><p class="lead">غيّر أي رقم والمقايسة هتتحدث على طول.</p><div class="calc"><form id="calc"><label>المساحة بالمتر<input type="number" name="size" min="30" max="1000" value="120" required></label><div class="two"><label>أوض النوم<input type="number" name="rooms" min="1" max="12" value="3"></label><label>الحمامات<input type="number" name="baths" min="1" max="8" value="2"></label></div><fieldset class="seg"><legend>حالة الشقة</legend><div><label><input type="radio" name="state" value="brick" checked><span>على الطوب</span></label><label><input type="radio" name="state" value="half"><span>نص تشطيب</span></label><label><input type="radio" name="state" value="renovate"><span>تجديد</span></label></div></fieldset><fieldset class="seg"><legend>المستوى</legend><div><label><input type="radio" name="level" value="economy"><span>اقتصادي</span></label><label><input type="radio" name="level" value="lux" checked><span>لوكس</span></label><label><input type="radio" name="level" value="super"><span>سوبر لوكس</span></label></div></fieldset><fieldset class="seg"><legend>إضافات</legend></fieldset><div id="extras"></div></form><section id="sheet" aria-live="polite"></section></div></main>
+<footer id="footer"></footer>
+<script type="module" src="/js/calculator.js"></script>
+</body>
+</html>

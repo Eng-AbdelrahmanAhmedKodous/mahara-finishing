@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محارة لتشطيب الشقق</title><meta name="description" content="تشطيب شقق بمقايسة مكتوبة بند بند. احسب تكلفة شقتك واحجز معاينة.">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="header"></header>
+<main>
+<div class="wrap hero-text"><h1>من الطوب الأحمر لحد ما تقعد على الكنبة</h1>
+<div><p>بنشطب شقتك بالكامل في بنها والقاهرة الكبرى، بمقايسة مكتوبة بند بند. حرّك المؤشر وشوف الأوضة بتتشطب.</p><div class="actions"><a class="btn" href="/calculator">احسب تكلفة شقتك</a><a class="btn line" href="#book">احجز معاينة</a></div></div></div>
+<div id="room"></div>
+<div class="controls"><div class="wrap"><input id="stage" type="range" min="0" max="5" step="0.01" value="0" aria-label="مرحلة التشطيب"><div id="stage-names"></div><div class="paint"><span>غيّر لون الحيطة</span><div id="colors"></div></div></div></div>
+<section class="block nila"><div class="wrap quick"><div><h2>شقتك هتتكلف كام؟</h2><p id="q-out" aria-live="polite"></p></div>
+<form id="quick"><label><span>المساحة: <b id="q-size">120</b> متر</span><input type="range" name="size" min="50" max="300" step="5" value="120"></label><fieldset class="seg"><legend>حالة الشقة</legend><div><label><input type="radio" name="state" value="brick" checked><span>على الطوب</span></label><label><input type="radio" name="state" value="half"><span>نص تشطيب</span></label><label><input type="radio" name="state" value="renovate"><span>تجديد</span></label></div></fieldset><fieldset class="seg"><legend>المستوى</legend><div><label><input type="radio" name="level" value="economy"><span>اقتصادي</span></label><label><input type="radio" name="level" value="lux" checked><span>لوكس</span></label><label><input type="radio" name="level" value="super"><span>سوبر لوكس</span></label></div></fieldset><button class="btn">شوف المقايسة بالبنود</button></form></div></section>
+<section class="block" id="levels"><div class="wrap"><h2>التأسيس واحد، والفرق في الخامات</h2><p class="lead">الكهرباء والسباكة والعزل بنفس الأصول في كل المستويات. اللي بيتغير هو اللي بتشوفه بعينك.</p>
+<div class="table-scroll"><table class="levels"><thead><tr><td></td><th scope="col">اقتصادي</th><th scope="col">لوكس</th><th scope="col">سوبر لوكس</th></tr></thead><tbody>
+<tr><th scope="row">الأرضيات</th><td>سيراميك محلي فرز أول</td><td>بورسلين، وHDF في أوض النوم</td><td>بورسلين كبير أو باركيه</td></tr>
+<tr><th scope="row">الدهانات</th><td>بلاستيك مطفي</td><td>نص لمعة قابل للغسيل</td><td>دهانات ديكورية</td></tr>
+<tr><th scope="row">الأسقف</th><td>كرانيش بسيطة</td><td>جبس بورد في الريسبشن</td><td>جبس بورد وإضاءة مخفية</td></tr>
+<tr><th scope="row">الحمامات</th><td>طقم محلي</td><td>طقم معلق وخلاطات متوسطة</td><td>أطقم مستوردة وخلاطات دفن</td></tr>
+<tr><th scope="row">الكهرباء</th><td>مخارج أساسية</td><td>دوائر منفصلة للتكييف والمطبخ</td><td>تجهيز سمارت هوم</td></tr></tbody>
+<tfoot><tr><th scope="row">متوسط المتر</th><td class="lv-price"></td><td class="lv-price"></td><td class="lv-price"></td></tr></tfoot></table></div><p class="lead">المتوسط محسوب على شقة 120 متر على الطوب.</p></div></section>
+<section class="block" style="padding-top:0"><div class="wrap"><div class="work-head"><h2>من أعمالنا</h2><a href="/projects">شوف كل الأعمال قبل وبعد</a></div><div id="work"></div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap faq"><div><h2>قبل ما تبدأ</h2><p class="lead">عندك سؤال مش هنا؟ اكتبه للمساعد وهيرد عليك فوراً.</p><form id="ask"><input name="q" required placeholder="الحيطة بتنشع، أعمل إيه؟" aria-label="سؤالك"><button class="btn">اسأل</button></form></div><div id="faqs"></div></div></section>
+<section class="block nila" id="book"><div class="wrap book"><div><h2>احجز معاينة</h2><p>المهندس بييجي ياخد المقاسات ويسمع منك، وبعدها بنبعتلك المقايسة. المعاينة الأولى مجانية.</p><p id="unit-note" hidden></p></div>
+<form id="book-form" class="grid"><label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label><label>الموبايل<input name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></label><label class="full">المنطقة<input name="area" required maxlength="120" list="areas"><datalist id="areas"></datalist></label><label>اليوم (ما عدا الجمعة)<input name="visitDate" type="date" required></label><label>الوقت<select name="visitSlot"></select></label><label class="full">ملاحظات<textarea name="message" rows="3" maxlength="1000"></textarea></label><p class="form-error full" role="alert"></p><button class="btn" type="submit">احجز المعاينة</button></form></div></section>
+</main>
+<footer id="footer"></footer>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

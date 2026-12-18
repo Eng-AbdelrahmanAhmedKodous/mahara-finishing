@@ -1,0 +1,13 @@
+{
+  "name": "mahara-finishing",
+  "version": "1.0.0",
+  "description": "موقع شركة محارة لتشطيب الشقق: فرونت إند + باك إند + قاعدة بيانات + مساعد ذكاء اصطناعي",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning backend/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch backend/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/app.test.js"
+  }
+}
