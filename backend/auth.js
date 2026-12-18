@@ -1,5 +1,5 @@
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { config } from './config.js';
+import { config, production } from './config.js';
 import { get, run } from './db.js';
 import { HttpError } from './http.js';
 
@@ -8,7 +8,7 @@ const hash = (t) => createHash('sha256').update(t).digest('hex');
 const salt = randomBytes(16);
 const derive = (s) => scryptSync(String(s), salt, 32);
 const expected = derive(`${config.adminUser}\0${config.adminPassword}`);
-const cookie = (v, age) => `mahara_session=${v}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}`;
+const cookie = (v, age) => `mahara_session=${v}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}${production ? '; Secure' : ''}`;
 const tokenOf = (req) => /(?:^|;\s*)mahara_session=([\w-]+)/.exec(req.headers.cookie || '')?.[1];
 
 export function login(user, password) {

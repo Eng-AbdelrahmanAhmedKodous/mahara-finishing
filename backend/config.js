@@ -9,6 +9,13 @@ export const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
 export const UPLOADS = path.join(DATA, 'uploads');
 mkdirSync(UPLOADS, { recursive: true });
 
+export const production = process.env.NODE_ENV === 'production';
+// على الاستضافة الباسورد لازم ييجي من إعداداتها، مش من ملف ممكن يتمسح
+if (production && (process.env.ADMIN_PASSWORD || '').length < 12) {
+  console.error('NODE_ENV=production needs ADMIN_PASSWORD (12+ characters) in the host settings.');
+  process.exit(1);
+}
+
 // أول تشغيل: اعمل .env وولّد باسورد للأدمن. الاختبارات بتبعت القيم من البيئة مباشرة.
 const envFile = path.join(ROOT, '.env');
 if (!process.env.ADMIN_PASSWORD) {

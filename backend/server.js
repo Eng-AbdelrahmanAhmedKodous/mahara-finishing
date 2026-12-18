@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { config, FRONTEND, UPLOADS } from './config.js';
+import { config, production, FRONTEND, UPLOADS } from './config.js';
 import { publicApi } from './public-api.js';
 import { adminApi, loginApi } from './admin-api.js';
 import { requireAdmin } from './auth.js';
@@ -48,8 +48,8 @@ server.on('error', (e) => {
   console.error(`\n  البورت ${config.port} مشغول. اقفل البرنامج اللي مستخدمه أو غيّر PORT في ملف .env\n`);
   process.exit(1);
 });
-// محلي بس: مش مفتوح لباقي الأجهزة على الشبكة
-server.listen(config.port, process.env.HOST || '127.0.0.1', () => {
+// على جهازك: محلي بس. على الاستضافة (NODE_ENV=production): مفتوح للبروكسي بتاعها
+server.listen(config.port, process.env.HOST || (production ? '0.0.0.0' : '127.0.0.1'), () => {
   const { port } = server.address();
   console.log(`\n  Mahara is running:  http://localhost:${port}\n  Admin panel:        http://localhost:${port}/admin   (password in .env)\n  AI engine:          ${engineName()}\n`);
 });

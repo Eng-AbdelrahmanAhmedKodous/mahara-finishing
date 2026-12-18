@@ -29,8 +29,10 @@ export function sameOrigin(req) {
   if (host !== req.headers.host) throw new HttpError(403, 'الطلب جاي من موقع تاني.');
 }
 const hits = new Map();
+// ورا بروكسي الاستضافة: TRUST_PROXY=1 بياخد آخر عنوان ضافه البروكسي، فالعميل مايقدرش يزوره
+const clientIp = (req) => (process.env.TRUST_PROXY === '1' && String(req.headers['x-forwarded-for'] || '').split(',').at(-1).trim()) || req.socket.remoteAddress;
 export function rateLimit(req, name, max, windowMs) {
-  const key = `${name}:${req.socket.remoteAddress}`, now = Date.now();
+  const key = `${name}:${clientIp(req)}`, now = Date.now();
   const list = (hits.get(key) || []).filter((t) => now - t < windowMs);
   if (list.length >= max) throw new HttpError(429, 'طلبات كتير ورا بعض. استنى شوية وجرب تاني.');
   list.push(now); hits.set(key, list);
